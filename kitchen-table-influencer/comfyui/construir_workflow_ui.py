@@ -78,7 +78,7 @@ for k, v in API.items():
 
 nodos.append({"id": 99, "type": "Note", "pos": [800, 560], "size": [340, 260], "flags": {}, "order": 99, "mode": 0,
               "title": "CÓMO SE USA", "inputs": [], "outputs": [], "properties": {},
-              "widgets_values": ["1) En el nodo naranja 'SUBE AQUI EL RECORTE' carga la imagen de Frijo (vertical 9:16).\n"
+              "widgets_values": ["1) En el nodo naranja 'SUBE AQUI EL RECORTE' carga la imagen de Hexo (vertical 9:16).\n"
                                  "2) En 'PEGA AQUI EL PROMPT' escribe el movimiento en inglés (una sola acción).\n"
                                  "3) Pulsa Run. El MP4 de 480x832 sale en output/kt/.\n\n"
                                  "En Colab gratis NO uses esta interfaz (Colab la prohíbe): usa las celdas del cuaderno, "

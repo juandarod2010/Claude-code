@@ -125,16 +125,16 @@ else:
     print('No arrancó. Últimas líneas del registro:'); print(open('/content/comfyui.log').read()[-3000:])
 ```
 
-## 6. Recortes de Frijo
+## 6. Imágenes de Hexo
 
 ```python
-#@title 6. Recortes de Frijo → lienzo vertical 480×832
+#@title 6. Imágenes de Hexo → lienzo vertical 480×832
 ORIGEN = "Drive (carpeta recortes)" #@param ["Drive (carpeta recortes)", "Subir ahora"]
-COLOR_FONDO = "#FFF3E4" #@param {type:"string"}
+COLOR_FONDO = "#DEF1F1" #@param {type:"string"}
 ALTO_PERSONAJE = 0.55 #@param {type:"slider", min:0.3, max:0.9, step:0.05}
 POSICION = "abajo" #@param ["abajo", "centro"]
 #@markdown - Recorte (PNG con fondo transparente): se pone sobre el color de fondo, ocupando ALTO_PERSONAJE del alto.
-#@markdown - Escena completa vertical (como 01-frijo-hola.jpg): se ajusta a 9:16 sin deformar.
+#@markdown - Imagen vertical 9:16 (como hexo_saluda.jpg): se ajusta sin deformar.
 import os, glob
 from PIL import Image
 ENTRADA = '/content/ComfyUI/input'; os.makedirs(ENTRADA, exist_ok=True)
@@ -179,15 +179,15 @@ if IMAGENES:
 
 ```python
 #@title 7. Plan de clips: una línea por clip →  ID | imagen | prompt de movimiento
-#@markdown La imagen es el nombre del archivo sin extensión (por ejemplo `frijo_hola`). Si omites la imagen se usa la primera.
+#@markdown La imagen es el nombre del archivo sin extensión (por ejemplo `hexo_saluda`). Si omites la imagen se usa la primera.
 #@markdown Escribe el movimiento en inglés (Wan lo entiende mejor). ESTILO se agrega solo al final de cada prompt.
 PLAN_TEXTO = """
-D01a | frijo_hola | the orange bean character waves hello with its right arm, blinks twice, small happy bounce
-D01b | frijo_piensa | the orange bean character tilts its body, looks up thinking, the pencil on its head wobbles
+D01a | hexo_grita | the green hexagon-headed puppet with three eyes and pink glasses gasps in shock, mouth wide open, all three eyes widen, hair shakes
+D01b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses waves at the viewer with its free hand and grins, holding a pink marker
 """
-ESTILO = "flat 2D cartoon animation, clean vector shapes, bold dark outlines, consistent colors, simple cream background, static camera" #@param {type:"string"}
-#@markdown El estilo debe coincidir con la imagen: Frijo actual es dibujo plano 2D. Para una versión de arcilla usa primero una imagen de arcilla y aquí: `claymation stop-motion, plasticine texture, soft warm light, static camera`.
-NEGATIVO = "blurry, low quality, distorted face, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake" #@param {type:"string"}
+ESTILO = "3D stop-motion puppet animation, felt and clay textures, soft studio lighting, plain pale mint background, static camera" #@param {type:"string"}
+#@markdown El estilo debe coincidir con la imagen (Hexo: títere 3D de fieltro y arcilla). No lo cambies entre clips.
+NEGATIVO = "blurry, low quality, distorted face, only two eyes, missing forehead eye, four eyes, glasses falling off, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake" #@param {type:"string"}
 DURACION_SEG = 5 #@param {type:"slider", min:2, max:5, step:1}
 FPS_SALIDA = 16 #@param [16, 12]
 #@markdown 16 fps = 5 s por clip. 12 fps = 6,7 s por clip, movimiento más lento y más “stop-motion”, sin costo extra.
@@ -215,7 +215,7 @@ MAX_MINUTOS = 150 #@param {type:"integer"}
 #@markdown Deja de empezar clips nuevos al pasar este tiempo, para no agotar la cuota de GPU del día. Lo ya hecho queda en Drive.
 import json, copy, random, time, urllib.request, urllib.error, shutil, os, subprocess
 from IPython.display import Video, display
-WORKFLOW = json.loads(r"""{"1": {"class_type": "UnetLoaderGGUF", "_meta": {"title": "Modelo Wan 2.1 I2V 14B 480p (GGUF)"}, "inputs": {"unet_name": "wan2.1-i2v-14b-480p-Q3_K_M.gguf"}}, "2": {"class_type": "LoraLoaderModelOnly", "_meta": {"title": "Acelerador (lightx2v o CausVid)"}, "inputs": {"model": ["1", 0], "lora_name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors", "strength_model": 1.0}}, "3": {"class_type": "ModelSamplingSD3", "_meta": {"title": "Shift"}, "inputs": {"model": ["2", 0], "shift": 8.0}}, "4": {"class_type": "CLIPLoaderGGUF", "_meta": {"title": "Codificador de texto UMT5 (GGUF)"}, "inputs": {"clip_name": "umt5-xxl-encoder-Q4_K_M.gguf", "type": "wan"}}, "5": {"class_type": "CLIPTextEncode", "_meta": {"title": "PEGA AQUI EL PROMPT DE MOVIMIENTO"}, "inputs": {"clip": ["4", 0], "text": "the orange bean character waves hello with its right arm and smiles, small happy bounce, flat 2D cartoon animation, clean vector shapes, bold dark outlines, consistent colors, static camera"}}, "6": {"class_type": "CLIPTextEncode", "_meta": {"title": "Prompt negativo"}, "inputs": {"clip": ["4", 0], "text": "blurry, low quality, distorted face, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake"}}, "7": {"class_type": "VAELoader", "_meta": {"title": "VAE Wan 2.1"}, "inputs": {"vae_name": "wan_2.1_vae.safetensors"}}, "8": {"class_type": "CLIPVisionLoader", "_meta": {"title": "CLIP Vision H"}, "inputs": {"clip_name": "clip_vision_h.safetensors"}}, "9": {"class_type": "LoadImage", "_meta": {"title": "SUBE AQUI EL RECORTE (9:16)"}, "inputs": {"image": "frijo_9x16.png"}}, "10": {"class_type": "CLIPVisionEncode", "_meta": {"title": "Codificar imagen"}, "inputs": {"clip_vision": ["8", 0], "image": ["9", 0], "crop": "none"}}, "11": {"class_type": "WanImageToVideo", "_meta": {"title": "Imagen a video 480x832 (vertical)"}, "inputs": {"positive": ["5", 0], "negative": ["6", 0], "vae": ["7", 0], "clip_vision_output": ["10", 0], "start_image": ["9", 0], "width": 480, "height": 832, "length": 81, "batch_size": 1}}, "12": {"class_type": "KSampler", "_meta": {"title": "Muestreo (4 pasos)"}, "inputs": {"model": ["3", 0], "positive": ["11", 0], "negative": ["11", 1], "latent_image": ["11", 2], "seed": 42, "steps": 4, "cfg": 1.0, "sampler_name": "lcm", "scheduler": "simple", "denoise": 1.0}}, "13": {"class_type": "VAEDecode", "_meta": {"title": "Decodificar"}, "inputs": {"samples": ["12", 0], "vae": ["7", 0]}}, "14": {"class_type": "VHS_VideoCombine", "_meta": {"title": "EXPORTAR MP4 VERTICAL"}, "inputs": {"images": ["13", 0], "frame_rate": 16, "loop_count": 0, "filename_prefix": "kt/clip", "format": "video/h264-mp4", "pix_fmt": "yuv420p", "crf": 19, "save_metadata": true, "trim_to_audio": false, "pingpong": false, "save_output": true}}}""")
+WORKFLOW = json.loads(r"""{"1": {"class_type": "UnetLoaderGGUF", "_meta": {"title": "Modelo Wan 2.1 I2V 14B 480p (GGUF)"}, "inputs": {"unet_name": "wan2.1-i2v-14b-480p-Q3_K_M.gguf"}}, "2": {"class_type": "LoraLoaderModelOnly", "_meta": {"title": "Acelerador (lightx2v o CausVid)"}, "inputs": {"model": ["1", 0], "lora_name": "lightx2v_I2V_14B_480p_cfg_step_distill_rank32_bf16.safetensors", "strength_model": 1.0}}, "3": {"class_type": "ModelSamplingSD3", "_meta": {"title": "Shift"}, "inputs": {"model": ["2", 0], "shift": 8.0}}, "4": {"class_type": "CLIPLoaderGGUF", "_meta": {"title": "Codificador de texto UMT5 (GGUF)"}, "inputs": {"clip_name": "umt5-xxl-encoder-Q4_K_M.gguf", "type": "wan"}}, "5": {"class_type": "CLIPTextEncode", "_meta": {"title": "PEGA AQUI EL PROMPT DE MOVIMIENTO"}, "inputs": {"clip": ["4", 0], "text": "the green hexagon-headed puppet with three eyes and pink glasses waves at the viewer with its free hand and grins, 3D stop-motion puppet animation, felt and clay textures, soft studio lighting, plain pale mint background, static camera"}}, "6": {"class_type": "CLIPTextEncode", "_meta": {"title": "Prompt negativo"}, "inputs": {"clip": ["4", 0], "text": "blurry, low quality, distorted face, only two eyes, missing forehead eye, four eyes, glasses falling off, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake"}}, "7": {"class_type": "VAELoader", "_meta": {"title": "VAE Wan 2.1"}, "inputs": {"vae_name": "wan_2.1_vae.safetensors"}}, "8": {"class_type": "CLIPVisionLoader", "_meta": {"title": "CLIP Vision H"}, "inputs": {"clip_name": "clip_vision_h.safetensors"}}, "9": {"class_type": "LoadImage", "_meta": {"title": "SUBE AQUI EL RECORTE (9:16)"}, "inputs": {"image": "hexo_saluda_9x16.png"}}, "10": {"class_type": "CLIPVisionEncode", "_meta": {"title": "Codificar imagen"}, "inputs": {"clip_vision": ["8", 0], "image": ["9", 0], "crop": "none"}}, "11": {"class_type": "WanImageToVideo", "_meta": {"title": "Imagen a video 480x832 (vertical)"}, "inputs": {"positive": ["5", 0], "negative": ["6", 0], "vae": ["7", 0], "clip_vision_output": ["10", 0], "start_image": ["9", 0], "width": 480, "height": 832, "length": 81, "batch_size": 1}}, "12": {"class_type": "KSampler", "_meta": {"title": "Muestreo (4 pasos)"}, "inputs": {"model": ["3", 0], "positive": ["11", 0], "negative": ["11", 1], "latent_image": ["11", 2], "seed": 42, "steps": 4, "cfg": 1.0, "sampler_name": "lcm", "scheduler": "simple", "denoise": 1.0}}, "13": {"class_type": "VAEDecode", "_meta": {"title": "Decodificar"}, "inputs": {"samples": ["12", 0], "vae": ["7", 0]}}, "14": {"class_type": "VHS_VideoCombine", "_meta": {"title": "EXPORTAR MP4 VERTICAL"}, "inputs": {"images": ["13", 0], "frame_rate": 16, "loop_count": 0, "filename_prefix": "kt/clip", "format": "video/h264-mp4", "pix_fmt": "yuv420p", "crf": 19, "save_metadata": true, "trim_to_audio": false, "pingpong": false, "save_output": true}}}""")
 def enviar(wf):
     req = urllib.request.Request('http://127.0.0.1:8188/prompt', data=json.dumps({'prompt': wf}).encode(),
                                  headers={'Content-Type': 'application/json'})
@@ -273,16 +273,16 @@ from google.colab import files
 files.download('/content/clips_kt.zip')
 ```
 
-## 10. (Opcional) Voz de Frijo con Kokoro
+## 10. (Opcional) Voz de Hexo con Kokoro
 
 ```python
-#@title 10. (Opcional) Voz de Frijo con Kokoro TTS (modelo Apache 2.0: uso comercial permitido, gratis)
+#@title 10. (Opcional) Voz de Hexo con Kokoro TTS (modelo Apache 2.0: uso comercial permitido, gratis)
 #@markdown Una línea por audio:  ID | texto en español. Sale un .wav por línea en la carpeta voz de tu Drive.
 LINEAS = """
-D01 | ¿Tu hijo restó 700 menos 569 y le dio 269? No es flojera. Es un error con nombre.
+D01 | Papá, mamá: soy Hexo, tres ojos para encontrar errores. ¿A tu hijo le dio 269? No es flojera. Es un error con nombre.
 """
 VOZ = "em_alex" #@param ["em_alex", "ef_dora", "em_santa"]
-VELOCIDAD = 1.1 #@param {type:"slider", min:0.8, max:1.4, step:0.05}
+VELOCIDAD = 1.15 #@param {type:"slider", min:0.8, max:1.4, step:0.05}
 !apt-get -qq install -y espeak-ng > /dev/null
 !pip install -q "kokoro>=0.9.4" soundfile
 from kokoro import KPipeline

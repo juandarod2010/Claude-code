@@ -185,7 +185,7 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "the orange bean character waves hello with its right arm and smiles, small happy bounce, flat 2D cartoon animation, clean vector shapes, bold dark outlines, consistent colors, static camera"
+    "the green hexagon-headed puppet with three eyes and pink glasses waves at the viewer with its free hand and grins, 3D stop-motion puppet animation, felt and clay textures, soft studio lighting, plain pale mint background, static camera"
    ],
    "color": "#432",
    "bgcolor": "#653"
@@ -226,7 +226,7 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "blurry, low quality, distorted face, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake"
+    "blurry, low quality, distorted face, only two eyes, missing forehead eye, four eyes, glasses falling off, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake"
    ]
   },
   {
@@ -333,7 +333,7 @@
     "Node name for S&R": "LoadImage"
    },
    "widgets_values": [
-    "frijo_9x16.png",
+    "hexo_saluda_9x16.png",
     "image"
    ],
    "color": "#432",
@@ -635,7 +635,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "1) En el nodo naranja 'SUBE AQUI EL RECORTE' carga la imagen de Frijo (vertical 9:16).\n2) En 'PEGA AQUI EL PROMPT' escribe el movimiento en inglés (una sola acción).\n3) Pulsa Run. El MP4 de 480x832 sale en output/kt/.\n\nEn Colab gratis NO uses esta interfaz (Colab la prohíbe): usa las celdas del cuaderno, que corren este mismo workflow y además exportan 1080x1920."
+    "1) En el nodo naranja 'SUBE AQUI EL RECORTE' carga la imagen de Hexo (vertical 9:16).\n2) En 'PEGA AQUI EL PROMPT' escribe el movimiento en inglés (una sola acción).\n3) Pulsa Run. El MP4 de 480x832 sale en output/kt/.\n\nEn Colab gratis NO uses esta interfaz (Colab la prohíbe): usa las celdas del cuaderno, que corren este mismo workflow y además exportan 1080x1920."
    ]
   }
  ],

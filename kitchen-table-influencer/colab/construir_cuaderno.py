@@ -21,7 +21,7 @@ def code(titulo, texto):
 
 
 md("""
-# Kitchen Table · Frijo en video (Wan 2.1 imagen a video, Colab gratis)
+# Kitchen Table · Hexo en video (Wan 2.1 imagen a video, Colab gratis)
 
 **Antes de empezar:** *Entorno de ejecución → Cambiar tipo de entorno → GPU T4* (este cuaderno ya lo pide).
 
@@ -34,11 +34,11 @@ Corre las celdas **en orden**. La primera vez tarda 20–30 min (instalación y 
 | 3 | Instala ComfyUI (sin interfaz web) | Sí |
 | 4 | Descarga los modelos o los copia desde tu Drive | Sí (rápido si ya están en Drive) |
 | 5 | Arranca ComfyUI en segundo plano | Sí |
-| 6 | Sube los recortes de Frijo | Cuando cambies imágenes |
+| 6 | Sube las imágenes de Hexo | Cuando cambies imágenes |
 | 7 | Pega el plan de clips (ID, imagen, prompt) | Sí |
 | 8 | Renderiza, guarda en Drive y exporta 1080×1920 | Sí |
 | 9 | (Opcional) Descarga todo en .zip | No |
-| 10 | (Opcional) Voz de Frijo con Kokoro (licencia Apache 2.0) | No |
+| 10 | (Opcional) Voz de Hexo con Kokoro (licencia Apache 2.0) | No |
 
 **Reglas de Colab gratis que respeta este cuaderno:** no abre la interfaz web de ComfyUI ni túneles (Colab gratis lo prohíbe: *“bypassing the notebook UI to interact primarily via a web UI”*). Todo se maneja desde estas celdas. Deja la pestaña abierta mientras renderiza.
 """)
@@ -157,14 +157,14 @@ else:
     print('No arrancó. Últimas líneas del registro:'); print(open('/content/comfyui.log').read()[-3000:])
 ''')
 
-code("6. Recortes de Frijo", r'''
-#@title 6. Recortes de Frijo → lienzo vertical 480×832
+code("6. Imágenes de Hexo", r'''
+#@title 6. Imágenes de Hexo → lienzo vertical 480×832
 ORIGEN = "Drive (carpeta recortes)" #@param ["Drive (carpeta recortes)", "Subir ahora"]
-COLOR_FONDO = "#FFF3E4" #@param {type:"string"}
+COLOR_FONDO = "#DEF1F1" #@param {type:"string"}
 ALTO_PERSONAJE = 0.55 #@param {type:"slider", min:0.3, max:0.9, step:0.05}
 POSICION = "abajo" #@param ["abajo", "centro"]
 #@markdown - Recorte (PNG con fondo transparente): se pone sobre el color de fondo, ocupando ALTO_PERSONAJE del alto.
-#@markdown - Escena completa vertical (como 01-frijo-hola.jpg): se ajusta a 9:16 sin deformar.
+#@markdown - Imagen vertical 9:16 (como hexo_saluda.jpg): se ajusta sin deformar.
 import os, glob
 from PIL import Image
 ENTRADA = '/content/ComfyUI/input'; os.makedirs(ENTRADA, exist_ok=True)
@@ -207,15 +207,15 @@ if IMAGENES:
 
 code("7. Plan de clips", r'''
 #@title 7. Plan de clips: una línea por clip →  ID | imagen | prompt de movimiento
-#@markdown La imagen es el nombre del archivo sin extensión (por ejemplo `frijo_hola`). Si omites la imagen se usa la primera.
+#@markdown La imagen es el nombre del archivo sin extensión (por ejemplo `hexo_saluda`). Si omites la imagen se usa la primera.
 #@markdown Escribe el movimiento en inglés (Wan lo entiende mejor). ESTILO se agrega solo al final de cada prompt.
 PLAN_TEXTO = """
-D01a | frijo_hola | the orange bean character waves hello with its right arm, blinks twice, small happy bounce
-D01b | frijo_piensa | the orange bean character tilts its body, looks up thinking, the pencil on its head wobbles
+D01a | hexo_grita | the green hexagon-headed puppet with three eyes and pink glasses gasps in shock, mouth wide open, all three eyes widen, hair shakes
+D01b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses waves at the viewer with its free hand and grins, holding a pink marker
 """
-ESTILO = "flat 2D cartoon animation, clean vector shapes, bold dark outlines, consistent colors, simple cream background, static camera" #@param {type:"string"}
-#@markdown El estilo debe coincidir con la imagen: Frijo actual es dibujo plano 2D. Para una versión de arcilla usa primero una imagen de arcilla y aquí: `claymation stop-motion, plasticine texture, soft warm light, static camera`.
-NEGATIVO = "blurry, low quality, distorted face, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake" #@param {type:"string"}
+ESTILO = "3D stop-motion puppet animation, felt and clay textures, soft studio lighting, plain pale mint background, static camera" #@param {type:"string"}
+#@markdown El estilo debe coincidir con la imagen (Hexo: títere 3D de fieltro y arcilla). No lo cambies entre clips.
+NEGATIVO = "blurry, low quality, distorted face, only two eyes, missing forehead eye, four eyes, glasses falling off, extra eyes, missing eyes, extra limbs, deformed arms, morphing, melting, flickering, watermark, text, letters, subtitles, logo, static image, overexposed, camera shake" #@param {type:"string"}
 DURACION_SEG = 5 #@param {type:"slider", min:2, max:5, step:1}
 FPS_SALIDA = 16 #@param [16, 12]
 #@markdown 16 fps = 5 s por clip. 12 fps = 6,7 s por clip, movimiento más lento y más “stop-motion”, sin costo extra.
@@ -297,14 +297,14 @@ from google.colab import files
 files.download('/content/clips_kt.zip')
 ''')
 
-code("10. (Opcional) Voz de Frijo con Kokoro", r'''
-#@title 10. (Opcional) Voz de Frijo con Kokoro TTS (modelo Apache 2.0: uso comercial permitido, gratis)
+code("10. (Opcional) Voz de Hexo con Kokoro", r'''
+#@title 10. (Opcional) Voz de Hexo con Kokoro TTS (modelo Apache 2.0: uso comercial permitido, gratis)
 #@markdown Una línea por audio:  ID | texto en español. Sale un .wav por línea en la carpeta voz de tu Drive.
 LINEAS = """
-D01 | ¿Tu hijo restó 700 menos 569 y le dio 269? No es flojera. Es un error con nombre.
+D01 | Papá, mamá: soy Hexo, tres ojos para encontrar errores. ¿A tu hijo le dio 269? No es flojera. Es un error con nombre.
 """
 VOZ = "em_alex" #@param ["em_alex", "ef_dora", "em_santa"]
-VELOCIDAD = 1.1 #@param {type:"slider", min:0.8, max:1.4, step:0.05}
+VELOCIDAD = 1.15 #@param {type:"slider", min:0.8, max:1.4, step:0.05}
 !apt-get -qq install -y espeak-ng > /dev/null
 !pip install -q "kokoro>=0.9.4" soundfile
 from kokoro import KPipeline
@@ -325,7 +325,7 @@ md("""
 - **La sesión se cae sin error (RAM llena):** activa `POCA_RAM` en la celda 5 y córrela de nuevo.
 - **“Cannot connect to a GPU backend”:** se acabó tu cuota gratis de GPU por hoy. Vuelve mañana; lo renderizado está en Drive y la celda 8 salta lo que ya existe.
 - **Ver el error del servidor:** `!tail -60 /content/comfyui.log`
-- **Frijo se deforma:** una sola acción por clip, verbos simples, recorte grande y nítido; prueba otro `SEED`.
+- **Hexo pierde un ojo o se deforma:** una sola acción por clip, verbos simples, usa las imágenes de medio cuerpo (la cara más grande se conserva mejor); prueba otro `SEED`.
 - **Movimiento muy rápido:** `FPS_SALIDA = 12`.
 """)
 

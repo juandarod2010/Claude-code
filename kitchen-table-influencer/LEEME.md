@@ -1,4 +1,4 @@
-# Kitchen Table · influencer IA (Frijo) — producción gratis en Colab
+# Kitchen Table · influencer IA (Hexo) — producción gratis en Colab
 
 | Carpeta | Qué hay |
 |---|---|
@@ -6,9 +6,9 @@
 | `colab/CELDAS.md` | Las mismas celdas, en orden, para copiar y pegar a mano. |
 | `comfyui/kt_wan21_i2v_9x16_UI.json` | Workflow para la interfaz de ComfyUI (arrástralo a la ventana). Solo fuera de Colab gratis. |
 | `comfyui/kt_wan21_i2v_9x16_API.json` | El mismo workflow en formato API; es el que corre el cuaderno. |
-| `recortes/` | 4 imágenes de Frijo: súbelas a `Mi unidad/KitchenTable_Video/recortes`. |
+| `recortes/` | 5 poses de Hexo en 9:16 (y con fondo transparente en `transparentes/`): sube las 5 .jpg a `Mi unidad/KitchenTable_Video/recortes`. |
 | `pantallas/` | 6 pantallas de la app para CapCut. |
-| `personaje/` | 3 opciones de personaje y ficha de Frijo. |
+| `personaje/` | Opciones evaluadas, ficha de Hexo y su hoja original. |
 | `calendario/14-dias.md` | 14 piezas: guion, letra Suno, prompts y voces. |
 | `medicion/` | Tablero y regla de cambio. |
 

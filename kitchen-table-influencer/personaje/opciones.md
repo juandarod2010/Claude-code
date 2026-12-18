@@ -1,3 +1,5 @@
+> **Decisión de Juan (18-dic-2026): opción B, con la hoja de personaje que ya diseñó** (`personaje/hoja/`). Eso elimina la contra principal de B (“no existe todavía”). Ficha en `ficha-hexo.md`.
+
 # Personaje del influencer IA: 3 opciones
 
 Público: papás y mamás hispanos con hijos en primaria. Quien decide pagar es el adulto, no el niño.
