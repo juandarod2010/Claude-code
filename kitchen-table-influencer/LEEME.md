@@ -6,10 +6,10 @@
 | `colab/CELDAS.md` | Las mismas celdas, en orden, para copiar y pegar a mano. |
 | `comfyui/kt_wan21_i2v_9x16_UI.json` | Workflow para la interfaz de ComfyUI (arrástralo a la ventana). Solo fuera de Colab gratis. |
 | `comfyui/kt_wan21_i2v_9x16_API.json` | El mismo workflow en formato API; es el que corre el cuaderno. |
-| `recortes/` | 5 poses de Hexo en 9:16 (y con fondo transparente en `transparentes/`): sube las 5 .jpg a `Mi unidad/KitchenTable_Video/recortes`. |
+| `recortes/` | 6 poses de Hexo en 9:16 (y con fondo transparente en `transparentes/`): sube las 6 .jpg a `Mi unidad/KitchenTable_Video/recortes`. |
 | `pantallas/` | 6 pantallas de la app para CapCut. |
 | `personaje/` | Opciones evaluadas, ficha de Hexo y su hoja original. |
-| `calendario/14-dias.md` | 14 piezas: guion, letra Suno, prompts y voces. |
+| `calendario/14-dias.md` | 14 piezas: guion, prompts y voces. Las letras de Suno quedaron en pausa en `letras-suno-en-pausa.md`. |
 | `medicion/` | Tablero y regla de cambio. |
 
 ## Qué se probó aquí (sin GPU)

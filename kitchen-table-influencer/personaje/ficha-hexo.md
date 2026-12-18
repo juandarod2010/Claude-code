@@ -21,7 +21,7 @@
 - Sudadera amarilla-verde con símbolos (π, ÷, ×, =, ?), brazos y piernas de fieltro naranja, calcetas de rayas, tenis con teclado de calculadora.
 - Marcador rosa en la mano derecha.
 - Fondo menta claro `#DEF1F1`. Estilo: títere 3D de stop-motion, texturas de fieltro y arcilla.
-- Imágenes base (9:16): `recortes/hexo_saluda`, `hexo_parado` (cuerpo entero), `hexo_senala`, `hexo_grita`, `hexo_duda` (medio cuerpo). Con fondo transparente en `recortes/transparentes/`.
+- Imágenes base (9:16): `recortes/hexo_frente` (boca cerrada, la más estable), `hexo_saluda`, `hexo_perfil` (cuerpo entero), `hexo_senala`, `hexo_grita`, `hexo_duda` (medio cuerpo). Con fondo transparente en `recortes/transparentes/`.
 
 ## Reglas (no se rompen)
 1. Le habla al adulto. Nada de “¡hola, niños!”. Su aspecto atrae a niños: por eso el guion siempre se dirige al papá (y así no cae en “hecho para niños” en YouTube).
@@ -32,7 +32,7 @@
 6. Valor primero: el papá aprende algo útil aunque no haga clic.
 7. Siempre con la etiqueta de contenido generado con IA activada en TikTok, Instagram y YouTube.
 8. Siempre termina en el diagnóstico gratis. El precio va en el perfil o en la app, no en el video.
-9. En cada clip se le ven los tres ojos. Si un render pierde un ojo o cambia de forma, se descarta.
+9. En cada clip se le ven los tres ojos (excepto los clips que empiezan de perfil, que deben terminar de frente). Si un render pierde un ojo o cambia de forma, se descarta.
 
 ## Estructura fija de 15 a 20 s
 | Segundo | Qué pasa |
