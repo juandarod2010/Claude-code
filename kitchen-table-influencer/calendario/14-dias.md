@@ -88,7 +88,7 @@ HEXO: Tu hijo dice que sí, “porque 8 es más grande”.
 **Prompts:**
 ```
 D05a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glasses looks up, then left, then right, puzzled, finger on cheek
-D05b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points to the top of the frame and smiles
+D05b | hexo_senala_cuerpo | the green hexagon-headed puppet with three eyes and pink glasses points to the side with one hand and smiles, small step forward
 ```
 
 ## Día 6 · 0.25 es más que 0.5 ❓
@@ -167,7 +167,7 @@ HEXO: Suma arriba con arriba y abajo con abajo.
 ```
 **Prompts:**
 ```
-D10a | hexo_grita | the green hexagon-headed puppet with three eyes and pink glasses shakes its head no in exaggerated disbelief
+D10a | hexo_grita_cuerpo | the green hexagon-headed puppet with three eyes and pink glasses throws its free hand up in exaggerated shock, mouth wide open
 D10b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points at the viewer and leans forward slightly, smiling
 ```
 
@@ -249,7 +249,7 @@ D03b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink gl
 D04a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glasses counts on its fingers, gets confused, three eyes blink one after another
 D04b | hexo_frente | the green hexagon-headed puppet with three eyes and pink glasses taps its wrist like checking a watch, then nods
 D05a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glasses looks up, then left, then right, puzzled, finger on cheek
-D05b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points to the top of the frame and smiles
+D05b | hexo_senala_cuerpo | the green hexagon-headed puppet with three eyes and pink glasses points to the side with one hand and smiles, small step forward
 D06a | hexo_grita | the green hexagon-headed puppet with three eyes and pink glasses shakes its hexagon head no, mouth open, glasses wobble
 D06b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses bounces on its toes happily, waving
 D07a | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses waves hello and bounces twice, grinning
@@ -258,7 +258,7 @@ D08a | hexo_grita | the green hexagon-headed puppet with three eyes and pink gla
 D08b | hexo_frente | the green hexagon-headed puppet with three eyes and pink glasses nods slowly and smiles, holding the pink marker
 D09a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glasses looks around searching, all three eyes dart side to side
 D09b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses raises both arms in celebration, grinning
-D10a | hexo_grita | the green hexagon-headed puppet with three eyes and pink glasses shakes its head no in exaggerated disbelief
+D10a | hexo_grita_cuerpo | the green hexagon-headed puppet with three eyes and pink glasses throws its free hand up in exaggerated shock, mouth wide open
 D10b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points at the viewer and leans forward slightly, smiling
 D11a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glasses tilts its hexagon head, scratches its cheek, confused
 D11b | hexo_frente | the green hexagon-headed puppet with three eyes and pink glasses draws a small circle in the air with the pink marker, smiling
