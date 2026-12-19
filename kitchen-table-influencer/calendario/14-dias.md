@@ -3,7 +3,8 @@
 - **Día 1 = el día después de tu aprobación.** Una pieza al día, misma pieza en TikTok, Reels y Shorts.
 - **Hora:** 6:30 pm de Panamá (después de tus 3:15 pm). Es 6:30 pm en el este de EE. UU. y 5:30 pm en Ciudad de México: papás ya en casa.
 - **Segmento:** México y familias hispanas de EE. UU. (están a mitad de curso; Centroamérica está de vacaciones largas). Decimales con punto (0.5), como allá.
-- **Producción:** 2 clips de Hexo por pieza (a y b) = 28 clips. Con lo que mida la primera sesión de Colab ajustamos; estimado 3 sesiones.
+- **Producción:** 2 clips de Hexo por pieza (a y b) = 28 clips, renderizados en Kaggle gratis (`kaggle/`).
+- **Dos formatos (prueba A/B):** días pares = Hexo explica (A, 15–20 s). Días impares = mini-sketch (B, ~25 s): cuaderno con el error + mamá fuera de cámara + Hexo + “lo más recomendable: el diagnóstico gratis”. Ver `formato-referencia.md`.
 - **Texto de cada publicación:** el gancho + “Diagnóstico gratis en el enlace del perfil.” + `#matematicas #primaria #tareas #papás #mamás`
 - **Antes de publicar:** activar la etiqueta de contenido generado con IA en las tres redes.
 
@@ -11,15 +12,16 @@
 
 ---
 
-## Día 1 · 700 − 569 = 269
+## Día 1 · 700 − 569 = 269 · SKETCH (formato B)
 
-**Guion (texto en pantalla / voz de Hexo):**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: 700 − 569 = 269 ❓
-HEXO: Papá, mamá: soy Hexo, tres ojos para encontrar errores. ¿A tu hijo le dio 269?
-[2-10 s] HEXO: No es flojera. Es un error con nombre: resta el número chico del grande en cada columna. 0 menos 9… “9”.
-[10-15 s] HEXO: Pasa mucho cuando hay ceros. La respuesta es 131.
-[15-18 s] HEXO: ¿Lo hace tu hijo? Diagnóstico gratis, enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D01.jpg con zoom lento. TEXTO grande: 700 − 569 = 269 😱
+          MAMÁ (fuera de cámara, D01m.wav): ¿Setecientos menos quinientos sesenta y nueve… doscientos sesenta y nueve? ¡Hijo, ven acá!
+[3-6 s]   CLIP D01a (Hexo se asusta). HEXO: ¡Alto! No lo regañes todavía.
+[6-16 s]  CLIP D01b + cuaderno a media pantalla. HEXO: Ese 269 tiene lógica: en cada columna resta el chico del grande. 0 menos 9… pone 9. Pasa mucho con ceros. Es 131.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-diagnostico (el MISMO 700 − 569 con 269 escrito). HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts (celda 7):**
 ```
@@ -43,15 +45,16 @@ D02a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glas
 D02b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points at the viewer with a big grin and nods twice
 ```
 
-## Día 3 · 23 + 19 = 312
+## Día 3 · 23 + 19 = 312 · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: 23 + 19 = 312 ❓
-HEXO: ¿312? Mira de dónde salió.
-[2-10 s] HEXO: 3 más 9 son 12, y escribe el 12 completo. No “lleva” el 1.
-[10-15 s] HEXO: El truco en casa: 10 frijoles hacen un “paquete”. Con frijoles se entiende en 2 minutos.
-[15-18 s] HEXO: Diagnóstico gratis, enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D03.jpg con zoom lento. TEXTO grande: 23 + 19 = 312 🤯
+          MAMÁ (fuera de cámara, D03m.wav): ¿Veintitrés más diecinueve… trescientos doce? ¿Cómo que trescientos doce?
+[3-6 s]   CLIP D03a (Hexo se asusta). HEXO: Tranquila, sí sabe sumar.
+[6-16 s]  CLIP D03b + cuaderno a media pantalla. HEXO: 3 más 9, 12… y escribe el 12 completo. No lleva el 1. Truco: 10 frijoles = 1 paquete.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-pista. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -75,15 +78,16 @@ D04a | hexo_duda | the green hexagon-headed puppet with three eyes and pink glas
 D04b | hexo_frente | the green hexagon-headed puppet with three eyes and pink glasses taps its wrist like checking a watch, then nods
 ```
 
-## Día 5 · 1/8 es más grande que 1/4 ❓
+## Día 5 · 1/8 es más grande que 1/4 ❓ · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: ¿1/8 es más que 1/4?
-HEXO: Tu hijo dice que sí, “porque 8 es más grande”.
-[2-10 s] HEXO: Pregúntale: ¿prefieres una pizza entre 8 o entre 4? Ahí lo ve.
-[10-15 s] HEXO: Si duda, el hueco viene de antes: de qué es una fracción.
-[15-18 s] HEXO: El diagnóstico gratis busca ese hueco. Enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D05.jpg con zoom lento. TEXTO grande: ¿1/8 es más que 1/4? 🍕
+          MAMÁ (fuera de cámara, D05m.wav): ¿Un octavo es más que un cuarto porque ocho es más grande? Mmm… no estoy segura.
+[3-6 s]   CLIP D05a (Hexo se asusta). HEXO: Pregúntale por la pizza.
+[6-16 s]  CLIP D05b + cuaderno a media pantalla. HEXO: ¿Pizza entre 8 o entre 4? Si duda, el hueco es de antes: qué es una fracción.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-guion. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -107,15 +111,16 @@ D06a | hexo_grita | the green hexagon-headed puppet with three eyes and pink gla
 D06b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses bounces on its toes happily, waving
 ```
 
-## Día 7 · Lo que hace Kitchen Table en 15 minutos
+## Día 7 · Tres errores en una tarea · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: 15 minutos en la mesa de la cocina
-HEXO: Papá, mamá: no necesitas saber pedagogía.
-[2-10 s] HEXO: El diagnóstico encuentra el error de raíz y te da un guion: qué decir y qué hacer con frijoles. (pantalla: app-guion)
-[10-15 s] HEXO: Después, 15 minutos al día juntos. (pantalla: app-semana)
-[15-18 s] HEXO: Empieza por el diagnóstico gratis. Enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D07.jpg con zoom lento. TEXTO grande: 3 taches. 1 tarea. 😩
+          MAMÁ (fuera de cámara, D07m.wav): Tres taches en una sola tarea… y yo no sé ni cómo explicarle.
+[3-6 s]   CLIP D07a (Hexo se asusta). HEXO: No necesitas saber pedagogía.
+[6-16 s]  CLIP D07b + cuaderno a media pantalla. HEXO: Los 3 errores tienen nombre y casi siempre salen de UN hueco. Te damos el guion.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-guion y luego app-semana. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -139,15 +144,16 @@ D08a | hexo_grita | the green hexagon-headed puppet with three eyes and pink gla
 D08b | hexo_frente | the green hexagon-headed puppet with three eyes and pink glasses nods slowly and smiles, holding the pink marker
 ```
 
-## Día 9 · 612 ÷ 6 = 12
+## Día 9 · 612 ÷ 6 = 12 · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: 612 ÷ 6 = 12 ❓
-HEXO: ¿Dónde quedó el cero?
-[2-10 s] HEXO: 1 entre 6 “no cabe”… y se le olvida poner el 0. Es 102.
-[10-15 s] HEXO: Truco: estima primero. 600 entre 6 son 100. ¿12? Imposible.
-[15-18 s] HEXO: Diagnóstico gratis, enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D09.jpg con zoom lento. TEXTO grande: 612 ÷ 6 = 12 🔍
+          MAMÁ (fuera de cámara, D09m.wav): ¿Seiscientos doce entre seis… doce? Algo no me cuadra.
+[3-6 s]   CLIP D09a (Hexo se asusta). HEXO: ¿Dónde quedó el cero?
+[6-16 s]  CLIP D09b + cuaderno a media pantalla. HEXO: 1 entre 6 no cabe… y olvida el 0. Es 102. Estima: 600 ÷ 6 = 100.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-pista. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -171,15 +177,16 @@ D10a | hexo_grita_cuerpo | the green hexagon-headed puppet with three eyes and p
 D10b | hexo_senala | the green hexagon-headed puppet with three eyes and pink glasses points at the viewer and leans forward slightly, smiling
 ```
 
-## Día 11 · “Cuatrocientos cinco” = 4005
+## Día 11 · “Cuatrocientos cinco” = 4005 · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: “cuatrocientos cinco” → 4005 ❓
-HEXO: Escribe lo que oye: 400 y 5.
-[2-10 s] HEXO: No es descuido: todavía no entiende el valor de cada lugar. Unidades, decenas, centenas.
-[10-15 s] HEXO: Con frijoles y vasitos: un vasito de 100, otro de 10, frijoles sueltos.
-[15-18 s] HEXO: Si pasa en 3.º o 4.º, el diagnóstico gratis lo encuentra. Enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D11.jpg con zoom lento. TEXTO grande: “405” → 4005 ✍️
+          MAMÁ (fuera de cámara, D11m.wav): Le dicté cuatrocientos cinco… y escribió cuatro mil cinco.
+[3-6 s]   CLIP D11a (Hexo se asusta). HEXO: Escribe lo que oye.
+[6-16 s]  CLIP D11b + cuaderno a media pantalla. HEXO: 400 y 5. Aún no entiende el valor de cada lugar. Vasitos de 100, de 10 y frijoles sueltos.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-guion. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -203,15 +210,16 @@ D12a | hexo_senala | the green hexagon-headed puppet with three eyes and pink gl
 D12b | hexo_saluda | the green hexagon-headed puppet with three eyes and pink glasses smiles and waves
 ```
 
-## Día 13 · Área y perímetro, revueltos
+## Día 13 · Área y perímetro, revueltos · SKETCH (formato B)
 
-**Guion:**
+**Guion (~25 s):**
 ```
-[0-2 s] TEXTO: Rectángulo de 3 × 5. ¿Área? “16” ❓
-HEXO: Le dio el perímetro. Los mezcla.
-[2-10 s] HEXO: Área es lo de adentro: 15 cuadritos. Perímetro es la orilla: 16.
-[10-15 s] HEXO: Hazlo con el cuaderno cuadriculado: pinta adentro, cuenta la orilla.
-[15-18 s] HEXO: ¿Más dudas así? Diagnóstico gratis, enlace en el perfil.
+[0-3 s]   PLANO: props/cuaderno_D13.jpg con zoom lento. TEXTO grande: Área = 16 ❓📐
+          MAMÁ (fuera de cámara, D13m.wav): Rectángulo de tres por cinco… ¿área dieciséis? Ya me confundí yo también.
+[3-6 s]   CLIP D13a (Hexo se asusta). HEXO: Le dio el perímetro.
+[6-16 s]  CLIP D13b + cuaderno a media pantalla. HEXO: Área = lo de adentro: 15 cuadritos. Perímetro = la orilla: 16. Pinta adentro, cuenta la orilla.
+[16-22 s] TEXTO: “Lo más recomendable:” + pantalla app-resultado. HEXO: el diagnóstico gratis…
+[22-25 s] TEXTO: Diagnóstico gratis · enlace en el perfil
 ```
 **Prompts:**
 ```
@@ -272,27 +280,44 @@ D14b | hexo_senala | the green hexagon-headed puppet with three eyes and pink gl
 
 ## Todas las voces para pegar en la celda 10 (Kokoro)
 
+Formato: `ID | texto` = voz de Hexo (em_alex). `ID | ef_dora | texto` = mamá fuera de cámara (solo en los sketches).
+
 ```
-D01 | Papá, mamá: soy Hexo, tres ojos para encontrar errores. ¿A tu hijo le dio 269? No es flojera. Es un error con nombre: resta el número chico del grande en cada columna. Pasa mucho con ceros. La respuesta es 131. ¿Lo hace tu hijo? Diagnóstico gratis, enlace en el perfil.
+D01m | ef_dora | ¿Setecientos menos quinientos sesenta y nueve… doscientos sesenta y nueve? ¡Hijo, ven acá!
+D01 | ¡Alto! No lo regañes todavía. Ese 269 tiene lógica: en cada columna resta el chico del grande. 0 menos 9… pone 9. Pasa mucho con ceros. La respuesta es 131. Lo más recomendable: el diagnóstico gratis. Le pones este mismo ejercicio y te dice el error de raíz. Enlace en el perfil.
 D02 | Si tu hijo escribió 45, no está adivinando. Como 2 menos 7 no se puede, hace 7 menos 2. Pruébalo hoy: 41 menos 18. Si le da 37, es este error. El diagnóstico gratis lo confirma. Enlace en el perfil.
-D03 | ¿312? Mira de dónde salió. 3 más 9 son 12, y escribe el 12 completo. No lleva el 1. Truco: 10 frijoles hacen un paquete. Diagnóstico gratis, enlace en el perfil.
+D03m | ef_dora | ¿Veintitrés más diecinueve… trescientos doce? ¿Cómo que trescientos doce?
+D03 | Tranquila, sí sabe sumar. 3 más 9, 12… y escribe el 12 completo. No lleva el 1. Con frijoles se arregla: 10 frijoles hacen un paquete. Lo más recomendable: el diagnóstico gratis. Te dice si es solo esto o viene de antes. Enlace en el perfil.
 D04 | Si tarda más de 3 segundos en 7 por 8, todavía no se la sabe. Cuenta con los dedos y se pierde. Tablas con reloj, 2 minutos al día. Empieza por el diagnóstico gratis. Enlace en el perfil.
-D05 | ¿Un octavo es más que un cuarto? Tu hijo dice que sí, porque 8 es más grande. Pregúntale: ¿pizza entre 8 o entre 4? El diagnóstico gratis busca ese hueco. Enlace en el perfil.
+D05m | ef_dora | ¿Un octavo es más que un cuarto porque ocho es más grande? Mmm… no estoy segura.
+D05 | Pregúntale: ¿prefieres una pizza entre 8 o entre 4? Ahí lo ve solito. Si duda, el hueco viene de antes: qué es una fracción. Lo más recomendable: el diagnóstico gratis. Busca ese hueco. Enlace en el perfil.
 D06 | ¿Cero punto veinticinco es más que cero punto cinco? Sí, porque 25 es más que 5. Clásico. Con monedas se arregla: 25 o 50 centavos. Y si se traba, diagnóstico gratis. Enlace en el perfil.
-D07 | Papá, mamá: no necesitas saber pedagogía. El diagnóstico encuentra el error de raíz y te da un guion con frijoles. Después, 15 minutos al día. Empieza gratis. Enlace en el perfil.
+D07m | ef_dora | Tres taches en una sola tarea… y yo no sé ni cómo explicarle.
+D07 | No necesitas saber pedagogía. Los tres errores tienen nombre, y casi siempre salen de un solo hueco. El diagnóstico lo encuentra y te da un guion: qué decir y qué hacer con frijoles. Quince minutos al día. Lo más recomendable: empieza por el diagnóstico gratis. Enlace en el perfil.
 D08 | 812. Parece absurdo, pero tiene lógica. 3 por 4, 12, y escribe el 12. Le falta llevar. Si lo tiene aquí, viene de antes. El diagnóstico gratis lo sigue hacia atrás. Enlace en el perfil.
-D09 | ¿Dónde quedó el cero? 1 entre 6 no cabe, y se le olvida el 0. Es 102. Truco: 600 entre 6 son 100. ¿12? Imposible. Diagnóstico gratis, enlace en el perfil.
+D09m | ef_dora | ¿Seiscientos doce entre seis… doce? Algo no me cuadra.
+D09 | ¿Dónde quedó el cero? 1 entre 6 no cabe… y se le olvida poner el 0. Es 102. Truco: estima primero. 600 entre 6 son 100. ¿12? Imposible. Lo más recomendable: el diagnóstico gratis. Enlace en el perfil.
 D10 | Suma arriba con arriba y abajo con abajo. Pregúntale: ¿2 séptimos es más que un tercio? Es menos. No cuadra. El diagnóstico gratis lo revisa. Enlace en el perfil.
-D11 | Escribe lo que oye: 400 y 5. Todavía no entiende el valor de cada lugar. Con vasitos de 100, de 10 y frijoles sueltos se entiende. Diagnóstico gratis, enlace en el perfil.
+D11m | ef_dora | Le dicté cuatrocientos cinco… y escribió cuatro mil cinco.
+D11 | Escribe lo que oye: 400 y 5. No es descuido: todavía no entiende el valor de cada lugar. Con vasitos de 100, de 10 y frijoles sueltos se entiende. Lo más recomendable: el diagnóstico gratis. Lo encuentra en 3.º o 4.º. Enlace en el perfil.
 D12 | Hizo la cuenta de izquierda a derecha. Primero se multiplica: 4 por 2, 8. Más 3, 11. Diagnóstico gratis, enlace en el perfil.
-D13 | Le dio el perímetro. Los mezcla. Área es lo de adentro: 15 cuadritos. Perímetro es la orilla: 16. Pinta adentro, cuenta la orilla. Diagnóstico gratis, enlace en el perfil.
+D13m | ef_dora | Rectángulo de tres por cinco… ¿área dieciséis? Ya me confundí yo también.
+D13 | Le dio el perímetro. Los mezcla. Área es lo de adentro: 15 cuadritos. Perímetro es la orilla: 16. En el cuaderno: pinta adentro, cuenta la orilla. Lo más recomendable: el diagnóstico gratis. Enlace en el perfil.
 D14 | Tu hijo está en quinto y el hueco es de segundo. Casi siempre pasa así. El diagnóstico sigue cada tema hacia atrás hasta el hueco de raíz. Es gratis. Enlace en el perfil.
 ```
 
 ## Armado en CapCut (cada pieza, ~10 min)
+**Formato A (días pares):**
 1. Lienzo 9:16. Clip `Dxxa_1080x1920.mp4` → texto del gancho en el tercio de arriba, sin tapar los tres ojos (letra grande, 2 s).
-2. Voz `Dxx.wav` de la carpeta `voz` en Drive. Subtítulos automáticos.
+2. Voz `Dxx.wav`. Subtítulos automáticos, grandes, 1 a 3 palabras por vez.
 3. Clip `Dxxb`, y si el guion lo pide, la pantalla de la app (`pantallas/`) a la mitad de arriba.
 4. Cierre: “Diagnóstico gratis · enlace en el perfil” 2 s.
-5. Música: biblioteca comercial de la red social, al 15 % del volumen bajo la voz.
-6. Exportar 1080×1920, 30 fps.
+
+**Formato B (días impares, sketch):**
+1. `props/cuaderno_Dxx.jpg` 3 s con zoom lento (keyframe 100 % → 115 %) + voz `Dxxm.wav` (mamá) + texto del gancho.
+2. Clip `Dxxa` (Hexo se asusta) + voz `Dxx.wav` desde el inicio.
+3. Clip `Dxxb` arriba y el cuaderno abajo (pantalla dividida) mientras explica.
+4. Texto “Lo más recomendable:” + la pantalla de la app que dice el guion.
+5. Cierre: “Diagnóstico gratis · enlace en el perfil” 3 s.
+
+**Los dos:** música de la biblioteca comercial de la red al 15 % bajo la voz. Exportar 1080×1920, 30 fps. Etiqueta de IA activada al publicar.

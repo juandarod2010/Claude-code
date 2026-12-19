@@ -279,8 +279,10 @@ if os.path.exists(f"{ENTRADA}/voces.txt"):
         for linea in open(f"{ENTRADA}/voces.txt", encoding="utf-8"):
             if "|" not in linea:
                 continue
-            cid, texto = [x.strip() for x in linea.split("|", 1)]
-            audio = np.concatenate([a for _, _, a in tts(texto, voice=CFG["voz"], speed=CFG["velocidad_voz"])])
+            partes = [x.strip() for x in linea.split("|")]
+            # "ID | texto" (voz de Hexo) o "ID | voz | texto" (p. ej. ef_dora para la mamá fuera de cámara)
+            cid, voz, texto = (partes[0], partes[1], "|".join(partes[2:])) if len(partes) > 2 else (partes[0], CFG["voz"], partes[1])
+            audio = np.concatenate([a for _, _, a in tts(texto, voice=voz, speed=CFG["velocidad_voz"])])
             sf.write(f"{SALIDA}/voz/{cid}.wav", audio, 24000)
             log(f"voz {cid}: {len(audio) / 24000:.1f} s")
     except Exception as e:

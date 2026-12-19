@@ -33,7 +33,7 @@ def preparar(destino, modo, dos_gpus):
     plan, voces = bloques_calendario()
     if modo == "prueba":
         plan = [l for l in plan if l.split("|")[0].strip() in PRUEBA]
-        voces = [l for l in voces if l.split("|")[0].strip() in ("D01", "D02")]
+        voces = [l for l in voces if l.split("|")[0].strip() in ("D01m", "D01", "D02")]
     (destino / "plan.txt").write_text("\n".join(plan) + "\n", encoding="utf-8")
     (destino / "voces.txt").write_text("\n".join(voces) + "\n", encoding="utf-8")
     (destino / "config.json").write_text(json.dumps({"dos_gpus": dos_gpus, "max_minutos": 600}, indent=1))

@@ -277,7 +277,7 @@ files.download('/content/clips_kt.zip')
 
 ```python
 #@title 10. (Opcional) Voz de Hexo con Kokoro TTS (modelo Apache 2.0: uso comercial permitido, gratis)
-#@markdown Una línea por audio:  ID | texto en español. Sale un .wav por línea en la carpeta voz de tu Drive.
+#@markdown Una línea por audio:  ID | texto  o  ID | voz | texto (ef_dora = mamá fuera de cámara). Sale un .wav por línea en la carpeta voz de tu Drive.
 LINEAS = """
 D01 | Papá, mamá: soy Hexo, tres ojos para encontrar errores. ¿A tu hijo le dio 269? No es flojera. Es un error con nombre.
 """
@@ -291,8 +291,9 @@ from IPython.display import Audio, display
 tts = KPipeline(lang_code='e')
 for linea in LINEAS.strip().splitlines():
     if '|' not in linea: continue
-    cid, texto = [x.strip() for x in linea.split('|', 1)]
-    audio = np.concatenate([a for _, _, a in tts(texto, voice=VOZ, speed=VELOCIDAD)])
+    p = [x.strip() for x in linea.split('|')]
+    cid, voz, texto = (p[0], p[1], '|'.join(p[2:])) if len(p) > 2 else (p[0], VOZ, p[1])
+    audio = np.concatenate([a for _, _, a in tts(texto, voice=voz, speed=VELOCIDAD)])
     sf.write(f'{KT}/voz/{cid}.wav', audio, 24000)
     print(cid, f'{len(audio)/24000:.1f} s'); display(Audio(audio, rate=24000))
 ```

@@ -1,4 +1,4 @@
-fecha,pieza,plataforma,vistas,retencion_3s_pct,visitas_perfil,clics_enlace,diagnosticos_iniciados,diagnosticos_completos,pruebas_iniciadas,pagos,notas
-,D01,tiktok,,,,,,,,,
-,D01,instagram,,,,,,,,,
-,D01,youtube,,,,,,,,,
+fecha,pieza,formato,plataforma,vistas,retencion_3s_pct,visitas_perfil,clics_enlace,diagnosticos_iniciados,diagnosticos_completos,pruebas_iniciadas,pagos,notas
+,D01,B,tiktok,,,,,,,,,
+,D01,B,instagram,,,,,,,,,
+,D01,B,youtube,,,,,,,,,

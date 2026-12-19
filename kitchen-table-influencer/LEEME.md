@@ -6,7 +6,9 @@
 | `colab/CELDAS.md` | Las mismas celdas, en orden, para copiar y pegar a mano. |
 | `comfyui/kt_wan21_i2v_9x16_UI.json` | Workflow para la interfaz de ComfyUI (arrástralo a la ventana). Solo fuera de Colab gratis. |
 | `comfyui/kt_wan21_i2v_9x16_API.json` | El mismo workflow en formato API; es el que corre el cuaderno. |
-| `recortes/` | 6 poses de Hexo en 9:16 (y con fondo transparente en `transparentes/`): sube las 6 .jpg a `Mi unidad/KitchenTable_Video/recortes`. |
+| `recortes/` | 8 poses de Hexo en 9:16 (y con fondo transparente en `transparentes/`). Las usa Kaggle solo. |
+| `props/` | Cuadernos de tarea con el error del niño (1080×1920) para los sketches de días impares. Se regeneran con `generar_cuadernos.py`. |
+| `calendario/formato-referencia.md` | Lo que copiamos (y lo que no) del Reel de referencia que mandaste. |
 | `pantallas/` | 6 pantallas de la app para CapCut. |
 | `personaje/` | Opciones evaluadas, ficha de Hexo y su hoja original. |
 | `calendario/14-dias.md` | 14 piezas: guion, prompts y voces. Las letras de Suno quedaron en pausa en `letras-suno-en-pausa.md`. |
